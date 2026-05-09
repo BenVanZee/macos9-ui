@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Editor / Claude
+.claude/settings.local.json
+.claude/worktrees/
+.playwright-mcp/
+
+# Screenshots & temp artifacts
+*.png
+*.jpg
+*.jpeg
+!screenshots/*.png
+!screenshots/*.jpg
+
+# Local dev server
+.cache/
