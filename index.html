@@ -540,32 +540,30 @@
   .ico-sm { transform: scale(0.7); transform-origin: center; }
 
   /* ─── Tabs with OS 9 V-notch (clip-path trapezoid) ────── */
+  .tab-row-os9 {
+    display: flex;
+    padding-left: 10px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: -1px;          /* overlap panel's 1px top border */
+  }
   .tab-os9 {
     display: inline-block;
-    padding: 5px 22px 5px 22px;
+    padding: 5px 22px 4px 22px;
     background: linear-gradient(to bottom, #e8e8e8 0%, #c8c8c8 100%);
     cursor: pointer;
     user-select: none;
     margin-right: -10px;
-    /* Trapezoid: wider at top, narrower at bottom — creates V-notch w/ neighbor */
+    /* Trapezoid wider at top, narrower at bottom — V-notch w/ neighbor */
     clip-path: polygon(0% 0%, 100% 0%, calc(100% - 10px) 100%, 10px 100%);
     position: relative;
     color: #000;
+    border-top: 1px solid #000;
   }
   .tab-os9.active {
     background: var(--p-bg);
-    z-index: 2;
-    padding-bottom: 6px;
-  }
-  /* Render the 1px black border using a stacked sibling div with same shape, slightly larger */
-  .tab-row-os9 { position: relative; padding-left: 8px; display: flex; }
-  .tab-row-os9::before {
-    /* The horizontal line below tabs */
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 1px;
-    background: #000;
+    z-index: 2;                   /* punches through panel border */
+    padding-bottom: 5px;
   }
 
   /* ─── Theme variants ─────────────────────────────────── */
@@ -596,7 +594,7 @@
 </style>
 </head>
 
-<body class="min-h-screen pb-16">
+<body class="min-h-screen pb-16 theme-default">
 
 <!-- ═══════════════════════════════════════════════════════════════
      MENU BAR — the OS-level top bar
@@ -630,6 +628,19 @@
   <a href="#tabs"     class="hover:underline">Tabs &amp; Panels</a><span class="text-gray-500">·</span>
   <a href="#feedback" class="hover:underline">Feedback</a><span class="text-gray-500">·</span>
   <a href="#real"     class="hover:underline">Real-world&nbsp;example</a>
+
+  <span class="ml-auto flex items-center gap-2">
+    <span class="text-[11px]">Theme:</span>
+    <span class="select-wrap">
+      <select class="platinum-select text-[11px]"
+              onchange="document.body.className='min-h-screen pb-16 '+this.value">
+        <option value="theme-default">Apple Platinum</option>
+        <option value="theme-lavender">Lavender</option>
+        <option value="theme-bondi">Bondi Blue</option>
+        <option value="theme-graphite">Graphite</option>
+      </select>
+    </span>
+  </span>
 </nav>
 
 <main class="max-w-5xl mx-auto px-4 space-y-12">
@@ -679,33 +690,31 @@
         <!-- Icon grid -->
         <div class="grid grid-cols-4 gap-3 p-4 text-center text-[11px]">
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="text-3xl leading-none">📁</div>
+            <div class="ico ico-folder"></div>
             <div>Applications</div>
           </div>
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="text-3xl leading-none">📁</div>
+            <div class="ico ico-folder"></div>
             <div>Documents</div>
           </div>
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="px-1" style="background: var(--p-blue); color: white;">
-              <div class="text-3xl leading-none">📁</div>
-              <div>System Folder</div>
-            </div>
+            <div class="ico ico-system-folder"></div>
+            <div class="px-1" style="background: var(--p-blue); color: white;">System Folder</div>
           </div>
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="text-3xl leading-none">📁</div>
+            <div class="ico ico-folder"></div>
             <div>Utilities</div>
           </div>
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="text-3xl leading-none">📄</div>
+            <div class="ico ico-doc"></div>
             <div>ReadMe</div>
           </div>
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="text-3xl leading-none">🖼️</div>
+            <div class="ico ico-image"></div>
             <div>Desktop&nbsp;Pic</div>
           </div>
           <div class="flex flex-col items-center gap-1 cursor-pointer">
-            <div class="text-3xl leading-none">🗑️</div>
+            <div class="ico ico-trash"></div>
             <div>Trash</div>
           </div>
         </div>
@@ -900,7 +909,7 @@
           <div class="bg-white px-3 -my-px font-bold" style="box-shadow: 0 0 0 1px #000;">About</div>
         </div>
         <div class="p-4 text-center space-y-3">
-          <div class="text-3xl">💾</div>
+          <div class="ico ico-happy-mac mx-auto"></div>
           <div class="font-bold">Platinum Kit 1.0</div>
           <div class="text-gray-700">A Tailwind tribute to Mac&nbsp;OS&nbsp;9.</div>
           <button class="bevel-thin-out platinum-face px-6 py-1 rounded active:bevel-in active:platinum-face-pressed btn-default mx-auto block">OK</button>
@@ -917,10 +926,10 @@
 
     <!-- Tabbed group -->
     <div class="max-w-md">
-      <div class="flex pl-3" style="border-bottom: 1px solid #000;">
-        <div class="tab active">General</div>
-        <div class="tab">Sharing</div>
-        <div class="tab">Memory</div>
+      <div class="tab-row-os9">
+        <div class="tab-os9 active">General</div>
+        <div class="tab-os9">Sharing</div>
+        <div class="tab-os9">Memory</div>
       </div>
       <div class="bevel-thin-out p-4 space-y-3" style="background: var(--p-bg); border-top: none;">
         <div class="flex justify-between"><span>Kind:</span><span class="text-gray-700">Application</span></div>
@@ -942,9 +951,9 @@
     <div class="max-w-sm space-y-1">
       <div class="font-bold text-white drop-shadow">Items</div>
       <div class="list-box">
-        <div class="list-row">📄 ReadMe.txt</div>
-        <div class="list-row selected">📁 System Folder</div>
-        <div class="list-row">📄 SimpleText</div>
+        <div class="list-row flex items-center gap-2"><span class="ico ico-doc" style="width:14px;height:16px"></span>ReadMe.txt</div>
+        <div class="list-row selected flex items-center gap-2"><span class="ico ico-folder" style="width:18px;height:14px"></span>System Folder</div>
+        <div class="list-row flex items-center gap-2"><span class="ico ico-doc" style="width:14px;height:16px"></span>SimpleText</div>
         <div class="list-row">🎨 Appearance</div>
         <div class="list-row">⚙️ Extensions Manager</div>
         <div class="list-row">🌐 Internet Config</div>
@@ -1012,11 +1021,11 @@
 
       <!-- Tabs in the window -->
       <div class="px-4 pt-3" style="background: var(--p-bg);">
-        <div class="flex" style="border-bottom: 1px solid #000;">
-          <div class="tab active">Carrier</div>
-          <div class="tab">Authority</div>
-          <div class="tab">Insurance</div>
-          <div class="tab">Drivers</div>
+        <div class="tab-row-os9">
+          <div class="tab-os9 active">Carrier</div>
+          <div class="tab-os9">Authority</div>
+          <div class="tab-os9">Insurance</div>
+          <div class="tab-os9">Drivers</div>
         </div>
       </div>
 
